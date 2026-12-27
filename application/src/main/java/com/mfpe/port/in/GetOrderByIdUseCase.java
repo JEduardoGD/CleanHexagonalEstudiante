@@ -1,8 +1,8 @@
 package com.mfpe.port.in;
 
+import com.mfpe.command.FinOrderCommand;
 import com.mfpe.model.entity.Order;
-import com.mfpe.model.vo.OrderId;
 
 public interface GetOrderByIdUseCase {
-	Order getOrderById(String id);
+	Order getOrderById(FinOrderCommand finOrderCommand);
 }
