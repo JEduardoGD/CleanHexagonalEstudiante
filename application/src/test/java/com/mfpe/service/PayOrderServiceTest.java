@@ -9,6 +9,7 @@ import com.mfpe.model.enums.OrderStatus;
 import com.mfpe.model.vo.Money;
 import com.mfpe.model.vo.OrderId;
 import com.mfpe.port.out.FindOrderByIdPort;
+import com.mfpe.port.out.NotificationService;
 import com.mfpe.port.out.PaymentGateway;
 import com.mfpe.port.out.SaveOrderPort;
 import org.junit.jupiter.api.Test;
@@ -44,6 +45,9 @@ class PayOrderServiceTest {
     @Mock
     private SaveOrderPort saveOrderPort;
 
+    @Mock
+    private NotificationService notificationService;
+
     @InjectMocks
     private PayOrderService payOrderService;
 
@@ -67,6 +71,7 @@ class PayOrderServiceTest {
                 argThat(money -> money.amount().compareTo(new BigDecimal("20.00")) == 0
                         && "EUR".equals(money.currency())));
         verify(saveOrderPort).save(order);
+        verify(notificationService).notificate(order.getId().toString(), OrderStatus.PAID);
     }
 
     @Test
